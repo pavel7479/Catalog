@@ -1,0 +1,22 @@
+
+generator:
+  type: "gemma"
+  gemma:
+    prompt_file: "/root/Catalog/gemma_sem/prompt.txt"
+    base_url: "http://127.0.0.1:11434"
+    model_name: "gemma3:27b"
+    max_retries: 3
+    temperature: 0.1
+    top_p: 0.9
+    repetition_penalty: 1.1
+    num_beams: 5
+    do_sample: false
+    timeout: 120.0
+
+# --- Настройки путей ---
+input_dir: "/root/Catalog/BD/work_dir/GM_pars"
+
+# output_dir: "/root/Catalog/BD/work_dir/kia_pars/test"
+
+# --- Настройки обработки ---
+max_concurrent: 3

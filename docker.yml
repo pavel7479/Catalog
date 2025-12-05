@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: qdrant
+    restart: always
+
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+
+    volumes:
+      - ./qdrant_data:/qdrant/storage
+      - ./qdrant_config/config.yaml:/qdrant/config/config.yaml:ro
+
+    environment:
+      QDRANT__CONFIG: "/qdrant/config/config.yaml"
+
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: "4G"
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6333/collections"] 
+      interval: 10s
+      timeout: 5s
+      retries: 5

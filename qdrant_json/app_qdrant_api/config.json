@@ -1,0 +1,7 @@
+{
+  "json_folder": "/root/Catalog/BD/work_dir/bmw_pars",
+  "fastapi_url": "http://127.0.0.1:11201",
+  "qdrant_url": "http://77.105.144.136:10003",
+  "batch_size": 10,
+  "collection": "T_BMW"
+}
